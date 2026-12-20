@@ -5,13 +5,16 @@
 <h1 align="center">ScaRgeN CuLT</h1>
 <p align="center">
   <strong>Adaptive Intelligence Fabric · Obsidian Lattice</strong><br/>
-  Budujem ekosystém lokálnej, suverénnej inteligencie: <strong>ScarLiXoS OS</strong> ako systémový základ, <strong>ScarliHQ</strong> ako riadiacu vrstvu a <strong>ScarliNote</strong> ako osobnú inteligenciu.
+  Budujem ekosystém lokálnej, suverénnej inteligencie: <strong>ScarLiXoS</strong> ako systémový základ,
+  <strong>ScarliHQ</strong> ako riadiacu vrstvu a <strong>ScarliNote</strong> ako osobnú pamäť.<br/>
+  <sub>Building a local-first, sovereign intelligence stack — my own hardware, my own models, my own memory.</sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/MoZoHuJa/OS"><img alt="ScarLiXoS OS" src="https://img.shields.io/badge/ScarLiXoS-OS-B87333?style=flat-square" /></a>
-  <a href="https://github.com/MoZoHuJa/OS/releases/tag/v19.2.9"><img alt="Stable version" src="https://img.shields.io/badge/stable-v19.2.9-D4A574?style=flat-square" /></a>
-  <a href="https://github.com/MoZoHuJa/OS/actions"><img alt="CI" src="https://img.shields.io/badge/CI-GitHub%20Actions-A8C5D4?style=flat-square" /></a>
+  <a href="https://github.com/MoZoHuJa/OS"><img alt="ScarLiXoS" src="https://img.shields.io/badge/ScarLiXoS-self--hosted_AI_home_cloud-B87333?style=flat-square" /></a>
+  <a href="https://github.com/MoZoHuJa/OS/releases/tag/v20.0.1"><img alt="Latest release" src="https://img.shields.io/badge/release-v20.0.1-D4A574?style=flat-square" /></a>
+  <img alt="Development" src="https://img.shields.io/badge/development-v21_in_progress-A8C5D4?style=flat-square" />
+  <a href="https://github.com/MoZoHuJa/OS/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/MoZoHuJa/OS/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="https://github.com/MoZoHuJa/OS/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-E8E4DF?style=flat-square" /></a>
 </p>
 
@@ -21,43 +24,75 @@
 
 ---
 
-### 🚀 Quick install (NO ISO)
+## 👋 Who I am
 
-```bash
-git clone https://github.com/MoZoHuJa/OS.git ~/scarlix-os
-cd ~/scarlix-os
-git checkout v19.2.9   # stable release
-bash install.sh
-```
+I'm **Scarlix** — I build **ScarLiXoS**, a self-hosted AI home cloud: a Linux-based system
+where inference, agents and memory run on hardware I control, behind explicit approval gates
+instead of silent automation.
 
-### 🧠 Inference stack (4-tier failover)
+## 🧠 ScarLiXoS
 
-| Tier | Engine | GPU | Use case |
-|------|--------|-----|----------|
-| 1 | **SGLang** v0.4.6.post1-cu128 (`--disable-flashinfer`) | GPU 0 | Primary (Qwen3-14B-AWQ) |
-| 2 | **vLLM** v0.8.5 (TP=1, `.experimental` only) | GPU 1 | High throughput |
-| 3 | **BeeLlama** (llama.cpp, CPU) | — | Offline fallback (GGUF Q4_K_M) |
-| 4 | **Ollama** (CPU) | — | Tertiary starter model |
+**[MoZoHuJa/OS](https://github.com/MoZoHuJa/OS)** — the main project. Today it is an
+installation overlay/bootstrap over Arch-based Linux, centred on **ScarliHQ**, a Go control
+plane (dashboard, REST, WebSocket, MCP) that never touches the Docker socket directly —
+a separate host bridge holds that privilege boundary. An own Arch ISO is in active
+development (see status below); ScarLiXoS is **not yet a finished bootable distribution**.
 
-External clients hit the **LiteLLM gateway** (`:4001`, 3-tier: SGLang → Ollama → BeeLlama). scarlix-mode's direct AI path keeps the full 4-tier.
+What's inside, as of December 2026:
 
-### 🎛️ Modes (scarlix-mode)
+- **Own OpenAI-compatible gateway** in ScarliHQ (`/v1`, opt-in) — per-profile keys, budgets,
+  content-free audit, no silent cloud fallback. Ollama and LiteLLM were removed.
+- **Inference 2+1** — T1: SGLang (vLLM as a profile) · T2: BeeLlama / llama.cpp ·
+  T3: InferSSD, experimental and refused in production routing.
+- **Verified model manifests** — a model is served only with a declared source, licence and
+  sha256-verified files. Unverified is not served.
+- **Memory + ScarliNote** (opt-in) — Markdown vault as the source of truth, provenance on
+  every record, sensitive writes wait for approval, per-profile isolation, right to forget.
+- **Hive** (opt-in) — an agent registry over my own Agent Kernel: scoped tokens, closed
+  capabilities, approval-gated delegation. No agent gets the admin token.
+- **Compute lifecycle** — admission, reservation and governor-confirmed release joined
+  end-to-end in code, with host inventory read from the host, not from a container.
+- **Security posture** — loopback bind by default, auth rate-limiting, opt-in everything,
+  fail-closed when a dependency is missing.
 
-`ai` · `turbo` · `creative` · `tv` · `game` · `offline` · `stop`
+### 📍 Status — proof over promise
 
-Dashboard at `:8090` (token auth, localhost only — use Tailscale/SSH tunnel for LAN).
+| Phase | State |
+|---|---|
+| v21.0 — foundations & security | ✅ closed in code, green CI |
+| v21.1 — own Arch ISO (archiso + Calamares) | 🚧 in progress — first ISO built in CI, boot not yet proven |
+| v21.2 — own gateway, inference 2+1 | ✅ closed in code except digest pins/benchmarks |
+| v21.3 — Memory, Hive, ScarliNote | ✅ closed in code, all opt-in |
+| v21.4–v21.7 — Compute Fabric, deploy, media, Family RC | 🗺️ planned |
 
-### 📦 What's in the box
+Honest limits: **hardware acceptance is still open** — merged and green in CI is not the
+same as proven on real hardware, and I label it that way until it is.
 
-- **ScarliHQ** — Go binary dashboard + REST API + WebSocket + MCP server
-- **Secure Host-Bridge** — ScarliHQ has NO docker.sock, NO nvidia runtime (privilege boundary)
-- **Profiles** — Zmor (admin) · Hugo (son) · XOX (daughter) · Mon (wife)
-- **Monitoring** — VictoriaMetrics + Grafana + OpenTelemetry + CrowdSec WAF
-- **VPN** — Headscale (WireGuard mesh)
-- **Workspace** — Buzz (Nostr relay), Gitea, Nextcloud, n8n, Coolify
+> There is no stable ISO download yet. If you want to look around, start with the
+> [repository](https://github.com/MoZoHuJa/OS) and its documentation — and expect a system
+> under active construction, not a finished product.
+
+## 🛠️ Also on the bench
+
+- **ScarLiX Studio** — a desktop customization platform in early design
+  (Tauri + Svelte + Rust, own project format). Started December 2026, not public yet.
+- **[arch-miix320](https://github.com/MoZoHuJa/arch-miix320)** — Arch Linux tuning for a
+  small convertible.
+
+## 🧰 Stack
+
+`Go` · `Arch Linux / archiso` · `Btrfs` · `Calamares` · `Docker (host-bridge boundary)` ·
+`SGLang` · `llama.cpp / BeeLlama` · `Qdrant / qmd (interfaces)` · `MCP` · `REST / WebSocket`
+
+## 🌱 Principles
+
+- **Local first** — models, memory and agents belong on my hardware.
+- **Opt-in and fail-closed** — new surfaces stay off until deliberately enabled.
+- **Approval before action** — sensitive writes and cross-profile delegation wait for a human.
+- **Proof over promise** — CI-green, hardware-proven and planned are three different labels.
 
 ---
 
 <p align="center">
-  <sub>Banner design matches the ScarliHQ dashboard (visible on the TV). Source: <a href="https://github.com/MoZoHuJa/OS/blob/main/docs/profile-banner.html">docs/profile-banner.html</a>.</sub>
+  <sub>Banner design matches the ScarliHQ dashboard. Source: <a href="https://github.com/MoZoHuJa/OS/blob/main/docs/profile-banner.html">docs/profile-banner.html</a>.</sub>
 </p>
