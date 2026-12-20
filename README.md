@@ -35,8 +35,9 @@ instead of silent automation.
 **[MoZoHuJa/OS](https://github.com/MoZoHuJa/OS)** — the main project. Today it is an
 installation overlay/bootstrap over Arch-based Linux, centred on **ScarliHQ**, a Go control
 plane (dashboard, REST, WebSocket, MCP) that never touches the Docker socket directly —
-a separate host bridge holds that privilege boundary. An own Arch ISO is in active
-development (see status below); ScarLiXoS is **not yet a finished bootable distribution**.
+a separate host bridge holds that privilege boundary. An own Arch ISO now **boots in QEMU
+in CI** (BIOS/syslinux path, into the multi-user target); ScarLiXoS is still **not a
+finished distribution** — installation, UEFI boot and real hardware are not proven yet.
 
 What's inside, as of December 2026:
 
@@ -52,6 +53,9 @@ What's inside, as of December 2026:
   capabilities, approval-gated delegation. No agent gets the admin token.
 - **Compute lifecycle** — admission, reservation and governor-confirmed release joined
   end-to-end in code, with host inventory read from the host, not from a container.
+- **Own Arch ISO** (archiso + Calamares) — builds in CI and boots in QEMU (BIOS/syslinux,
+  multi-user target, first-run hardware detection). Release plumbing in code: detached GPG
+  signing (key pending), update manifest/channel, Btrfs rollback tool, CycloneDX SBOM.
 - **Security posture** — loopback bind by default, auth rate-limiting, opt-in everything,
   fail-closed when a dependency is missing.
 
@@ -60,13 +64,15 @@ What's inside, as of December 2026:
 | Phase | State |
 |---|---|
 | v21.0 — foundations & security | ✅ closed in code, green CI |
-| v21.1 — own Arch ISO (archiso + Calamares) | 🚧 in progress — first ISO built in CI, boot not yet proven |
+| v21.1 — own Arch ISO (archiso + Calamares) | 🟢 ISO builds and boots in QEMU in CI (BIOS/syslinux); signing/update/rollback/SBOM in code — install, UEFI and HW not yet proven |
 | v21.2 — own gateway, inference 2+1 | ✅ closed in code except digest pins/benchmarks |
 | v21.3 — Memory, Hive, ScarliNote | ✅ closed in code, all opt-in |
 | v21.4–v21.7 — Compute Fabric, deploy, media, Family RC | 🗺️ planned |
 
-Honest limits: **hardware acceptance is still open** — merged and green in CI is not the
-same as proven on real hardware, and I label it that way until it is.
+Honest limits: **hardware acceptance is still open** — booting in QEMU is not the same as
+proven on real hardware, and neither is merged-and-green in CI. UEFI/GRUB boot, Calamares
+installation, LUKS, dual-boot and the rollback drill are not proven yet either, and ISO
+signing waits for a real release key. I label it that way until it is proven.
 
 > There is no stable ISO download yet. If you want to look around, start with the
 > [repository](https://github.com/MoZoHuJa/OS) and its documentation — and expect a system
