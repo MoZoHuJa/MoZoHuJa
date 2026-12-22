@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/MoZoHuJa/OS"><img alt="ScarLiXoS" src="https://img.shields.io/badge/ScarLiXoS-self--hosted_AI_home_cloud-B87333?style=flat-square" /></a>
-  <a href="https://github.com/MoZoHuJa/OS/releases/tag/v20.0.1"><img alt="Latest release" src="https://img.shields.io/badge/release-v20.0.1-D4A574?style=flat-square" /></a>
+  <a href="https://github.com/MoZoHuJa/OS/releases/tag/v21.5-alpha"><img alt="Latest release" src="https://img.shields.io/badge/release-v21.5--alpha-D4A574?style=flat-square" /></a>
   <img alt="Development" src="https://img.shields.io/badge/development-v21_in_progress-A8C5D4?style=flat-square" />
   <a href="https://github.com/MoZoHuJa/OS/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/MoZoHuJa/OS/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="https://github.com/MoZoHuJa/OS/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-E8E4DF?style=flat-square" /></a>
@@ -67,16 +67,22 @@ What's inside, as of December 2026:
 | v21.1 — own Arch ISO (archiso + Calamares) | 🟢 ISO builds and boots in QEMU in CI (BIOS/syslinux); signing/update/rollback/SBOM in code — install, UEFI and HW not yet proven |
 | v21.2 — own gateway, inference 2+1 | ✅ closed in code except digest pins/benchmarks |
 | v21.3 — Memory, Hive, ScarliNote | ✅ closed in code, all opt-in |
-| v21.4–v21.7 — Compute Fabric, deploy, media, Family RC | 🗺️ planned |
+| v21.4 — Compute Fabric + iroh | ✅ closed in code; two-real-host proof open |
+| v21.5 — deploy, catalogue, desktop, gaming | ✅ closed in code; HW session proof open |
+| v21.6 — media & voice | ✅ closed in code; real engines/GPU proof open |
+| v21.7 — Family RC | 🟢 slices A–C closed in code; slice D (HW proof & dogfooding) open |
+| v21.5-alpha — first public alpha ISO | 🧪 pre-release, unsigned, ISO split into parts; testers welcome, HW acceptance still open |
 
 Honest limits: **hardware acceptance is still open** — booting in QEMU is not the same as
 proven on real hardware, and neither is merged-and-green in CI. UEFI/GRUB boot, Calamares
 installation, LUKS, dual-boot and the rollback drill are not proven yet either, and ISO
 signing waits for a real release key. I label it that way until it is proven.
 
-> There is no stable ISO download yet. If you want to look around, start with the
-> [repository](https://github.com/MoZoHuJa/OS) and its documentation — and expect a system
-> under active construction, not a finished product.
+> There is no stable ISO yet, but there is a first public alpha:
+> **[v21.5-alpha](https://github.com/MoZoHuJa/OS/releases/tag/v21.5-alpha)** — an unsigned
+> pre-release for testers (ISO split into two parts, with checksums, SBOM and notices).
+> Expect a system under active construction, not a finished product; hardware acceptance
+> is still open.
 
 ## 🛠️ Also on the bench
 
