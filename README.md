@@ -86,8 +86,14 @@ signing waits for a real release key. I label it that way until it is proven.
 
 ## 🛠️ Also on the bench
 
-- **ScarLiX Studio** — a desktop customization platform in early design
-  (Tauri + Svelte + Rust, own project format). Started December 2026, not public yet.
+- **[ScarLiX Studio](https://github.com/MoZoHuJa/ScarLiX-Studio)** — a desktop
+  customization platform for Linux/Wayland (Tauri 2 + Svelte 5 + Rust, SUDP project
+  format, adapter SDK), public under MIT. niri + Noctalia first, Hyprland Lua
+  generator as a second session.
+- **ScarLiXoS GeN-0** — research and design for an own inference engine and PI agent
+  layer on top of ScarLiXoS; not implemented yet.
+- **XoXmiX** — a music production and recording studio/OS; the Genesis edition for my
+  daughter is planned on NixOS + niri with an own Rust shell.
 - **[arch-miix320](https://github.com/MoZoHuJa/arch-miix320)** — Arch Linux tuning for a
   small convertible.
 
